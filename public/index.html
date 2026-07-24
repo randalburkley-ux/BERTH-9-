@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Berth Portal — Match Desk</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="topbar">
+    <div class="title">BERTH PORTAL</div>
+    <div class="kpis">
+      <div class="kpi">Open Slots: <span id="k-open">—</span></div>
+      <div class="kpi">Cargo Demand: <span id="k-demand">—</span></div>
+      <div class="kpi">Locked Pairs: <span id="k-locked">—</span></div>
+      <div class="kpi">Booked Margin: $<span id="k-margin">0</span></div>
+    </div>
+    <div class="actions">
+      <button id="btn-settings">Settings</button>
+      <button id="btn-run">Run matching engine</button>
+    </div>
+  </div>
+
+  <div id="board" class="board">
+    <div class="col left" id="left-col">
+      <h3>Carrier Inventory</h3>
+      <div id="carriers"></div>
+      <button id="add-sample-carriers">Add sample carriers</button>
+    </div>
+    <div class="col center" id="center-col">
+      <h3>Decision Deck</h3>
+      <div id="matches"></div>
+    </div>
+    <div class="col right" id="right-col">
+      <h3>Shipper Demand</h3>
+      <div id="shippers"></div>
+      <button id="add-sample-shippers">Add sample shippers</button>
+    </div>
+  </div>
+
+  <!-- settings modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Settings — API Keys & Payment</h2>
+      <label>Freightos API Key (paste here)</label>
+      <input id="freightosKey" placeholder="FREIGHTOS_API_KEY" />
+      <label>Anthropic (Claude) API Key</label>
+      <input id="anthropicKey" placeholder="ANTHROPIC_API_KEY" />
+      <label>Stripe Secret Key (Connect)</label>
+      <input id="stripeKey" placeholder="STRIPE_SECRET_KEY" />
+      <div class="modal-actions">
+        <button id="saveSettings">Save</button>
+        <button id="closeSettings">Close</button>
+      </div>
+      <p class="warning">This demo saves keys to config.json on the server. For production, use environment variables or Vercel project secrets.</p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
